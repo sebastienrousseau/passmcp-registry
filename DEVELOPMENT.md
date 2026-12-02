@@ -25,6 +25,12 @@ The [dev container](.devcontainer/devcontainer.json) has Go at the
 `go.mod` floor and golangci-lint at the version CI pins, and runs
 `make build test` when it is created.
 
+ClusterFuzzLite's `build_fuzzers` and `run_fuzzers` actions (pinned to
+the commit `v1` names) and the OSS-Fuzz `base-builder-go` image (pinned by
+digest) build and run the fuzz targets in `.clusterfuzzlite/`. They run in
+CI only and are never linked; the maintainer approved them on 2026-12-02 as
+the portfolio's fuzzing standard.
+
 ## Reproducing every CI gate
 
 | CI job | Local command |
@@ -37,6 +43,7 @@ The [dev container](.devcontainer/devcontainer.json) has Go at the
 | Repository Checks | `make trace-check spdx-check name-guard readme-check versions` |
 | Real passmcp against fake servers | `PASSMCP_BIN=$(command -v passmcp) make integration` |
 | Licence Headers | `make spdx-check` |
+| ClusterFuzzLite (pull requests: libFuzzer and AddressSanitizer) | not reproducible without the OSS-Fuzz image; `go test ./...` replays the seeds, and `go test -fuzz=FuzzListingPage ./internal/registry` (or `-fuzz=FuzzWithhold`, `-fuzz=FuzzBound` in `./internal/policy`) fuzzes one target natively |
 | Markdown & Spelling | `make readme-check`, `markdownlint-cli2 '**/*.md'` and `codespell` |
 | Link Check | `lychee --offline --include-fragments '**/*.md'` |
 | DCO check | `git log --format=%B origin/main.. \| grep Signed-off-by` |
