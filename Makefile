@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: AGPL-3.0-only
 
 .PHONY: all build test test-race coverage coverage-json vet lint format spdx-check readme-check integration trace trace-check trace-refresh help name-guard versions manual demo
