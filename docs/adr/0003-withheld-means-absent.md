@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 
 # 0003. A withheld result is absent from the site, and a person tells the owner
