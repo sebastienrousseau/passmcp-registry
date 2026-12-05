@@ -7,13 +7,10 @@ All notable changes are documented here, in the format of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions move by
 0.0.1 a release.
 
-## [Unreleased]
+## [0.0.11] - 2026-12-03
 
-Work for the family's 0.0.11 release. The scorecard's phases, flags and
+The family's eleventh release. The scorecard's phases, flags and
 withholding rules are unchanged, so `MethodVersion` stays 1.
-passmcp-reporting stays required at v0.0.10, and the scorecard and the
-trace run passmcp v0.0.10, until both tag 0.0.11; the release commit
-moves them, with this heading.
 
 ### Added
 
@@ -27,6 +24,19 @@ moves them, with this heading.
 
 ### Changed
 
+- **In lockstep with passmcp 0.0.11**: passmcp-reporting is required at
+  v0.0.11 (whose `attestation` verifier is unchanged from v0.0.10), and
+  passmcp's trace runs at v0.0.11.
+- **The scorecard runs passmcp 0.0.11** (`PASSMCP_VERSION` in
+  `registry-run.yml` and CI), a method change. The phases, flags and
+  withholding rules are unchanged, so `MethodVersion` stays 1. Within the
+  phases the scorecard runs (`net,discovery,handshake,protocol,catalog`),
+  passmcp 0.0.11 adds `protocol.meta_required`, `protocol.result_type`,
+  `catalog.tools.names` and `discovery.as.iss`, asks
+  `protocol.deprecated_features` for every method `2026-07-28` removed,
+  and has `discovery.registration` warn when dynamic client registration
+  is the only path, so a server's score can differ from 0.0.10's. None of
+  those checks names a DISCLOSURE.md rule.
 - **GitHub Actions updated**: `actions/setup-go` 7.1.0,
   `github/codeql-action` 4.39.5, `DavidAnson/markdownlint-cli2-action`
   25.1.0, `ossf/scorecard-action` 2.6.0 and `sigstore/cosign-installer`
